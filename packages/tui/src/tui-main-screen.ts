@@ -2,7 +2,7 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { deleteKittyImage, isImageLine } from "./terminal-image.ts";
-import { type TUI, TuiBase, type TuiStopOptions } from "./tui.ts";
+import { type Component, type TUI, TuiBase, type TuiStopOptions } from "./tui.ts";
 import { visibleWidth } from "./utils.ts";
 
 const KITTY_SEQUENCE_PREFIX = "\x1b_G";
@@ -131,6 +131,11 @@ export class TuiMainScreen extends TuiBase implements TUI {
 	private hardwareCursorRow = 0;
 	private maxLinesRendered = 0;
 	private previousViewportTop = 0;
+
+	/** Whether a component in the stacked main-screen layout intersects the last painted viewport. */
+	isComponentInViewport(component: Component): boolean {
+		return this.containsComponentFromRow(component, this.previousViewportTop);
+	}
 
 	captureRenderState(): TuiMainScreenRenderState {
 		return {

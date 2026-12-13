@@ -2514,7 +2514,7 @@ pi.registerTool({
 - `args` - the current tool call arguments
 - `state` - shared row-local state across `renderCall` and `renderResult`
 - `lastComponent` - the previously returned component for that slot, if any
-- `invalidate()` - request a rerender of this tool row
+- `invalidate()` - request a rerender of this tool row. Use `invalidate({ visibleOnly: true })` for animation ticks that can pause when the row scrolls out of view in regular mode.
 - `toolCallId`, `cwd`, `executionStarted`, `argsComplete`, `isPartial`, `expanded`, `showImages`, `isError`
 - `durationMs` - how long execution took, from the final result; `undefined` while running
 - `outputPad` - horizontal padding from the `outputPad` setting; renderers with `renderShell: "self"` apply it themselves
