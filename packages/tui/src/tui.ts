@@ -357,7 +357,27 @@ type OverlayFocusRestorePolicy = "clear" | "preserve";
  */
 export class Container implements Component {
 	children: Component[] = [];
-	private mouseLayout?: { width: number; children: Array<{ component: Component; height: number }> };
+	private mouseLayout?: { width: number; height: number; children: Array<{ component: Component; height: number }> };
+
+	/** Look only in the suffix of the last stacked layout that is still on screen. */
+	protected containsComponentFromRow(target: Component, firstRow: number): boolean {
+		const layout = this.mouseLayout;
+		if (!layout) return false;
+		let bottom = layout.height;
+		for (let i = layout.children.length - 1; i >= 0 && bottom > firstRow; i--) {
+			const { component, height } = layout.children[i];
+			bottom -= height;
+			if (height === 0) continue;
+			if (component === target) return true;
+			if (
+				component instanceof Container &&
+				component.containsComponentFromRow(target, Math.max(0, firstRow - bottom))
+			) {
+				return true;
+			}
+		}
+		return false;
+	}
 
 	addChild(component: Component): void {
 		this.children.push(component);
@@ -412,7 +432,7 @@ export class Container implements Component {
 				lines.push(line);
 			}
 		}
-		this.mouseLayout = { width, children: mouseChildren };
+		this.mouseLayout = { width, height: lines.length, children: mouseChildren };
 		return lines;
 	}
 }

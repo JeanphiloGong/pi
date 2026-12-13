@@ -8,6 +8,7 @@ import {
 	Spacer,
 	Text,
 	type TUI,
+	TuiMainScreen,
 	type TuiMouseEvent,
 } from "@earendil-works/pi-tui";
 import type { ToolDefinition, ToolRenderContext, ToolRenderers } from "../../../core/extensions/types.ts";
@@ -123,7 +124,9 @@ export class ToolExecutionComponent extends Container {
 		return {
 			args: this.args,
 			toolCallId: this.toolCallId,
-			invalidate: () => {
+			invalidate: (options) => {
+				if (options?.visibleOnly && this.ui instanceof TuiMainScreen && !this.ui.isComponentInViewport(this))
+					return;
 				this.invalidate();
 				this.ui.requestRender();
 			},

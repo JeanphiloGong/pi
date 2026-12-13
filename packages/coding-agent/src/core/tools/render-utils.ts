@@ -151,7 +151,7 @@ export function startToolTimer(context: ToolRenderContext<ToolTimerState>): void
 export function toolTimerText(context: ToolRenderContext<ToolTimerState>, isPartial: boolean): string | undefined {
 	const state = context.state;
 	if (state.startedAt !== undefined && isPartial && !state.interval) {
-		state.interval = setInterval(() => context.invalidate(), 1000);
+		state.interval = setInterval(() => context.invalidate({ visibleOnly: true }), 1000);
 	}
 	if (!isPartial || context.isError) {
 		state.endedAt ??= Date.now();
